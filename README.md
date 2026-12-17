@@ -1,36 +1,53 @@
-# cpp03
+*This project has been created as part of the 42 curriculum by bkaras-g.*
 
-Module 03 of the C++ Piscine at 42 Paris.
+# C++ Module 03
 
 ## Description
 
-This repository contains exercises and practice code for the fourth module of the C++ Piscine (42). The exercises expand on object-oriented programming and common C++ patterns.
+Fourth module of the C++ series at 42. A family of small robots introduces inheritance, up to a class that inherits from two parents sharing the same base.
 
-## Requirements
+**What it covers:** inheritance, order of constructor and destructor calls, multiple inheritance, the diamond problem, virtual inheritance.
 
-- A C++ compiler (g++, clang++)
-- make (if a Makefile is present)
+| Exercise | Program | What it does |
+|---|---|---|
+| `ex00` | `clappy_trappy.exe` | `ClapTrap`, the base robot: it attacks, takes damage and repairs itself. |
+| `ex01` | `scavy_trappy.exe` | `ScavTrap` inherits from `ClapTrap` and adds a gate keeper mode. |
+| `ex02` | `fraggy_trappy.exe` | `FragTrap`, another child of `ClapTrap`, asks for high fives. |
+| `ex03` | `shine_on_your_crazy_DiamondTrap.exe` | `DiamondTrap` inherits from both `ScavTrap` and `FragTrap` with a single shared `ClapTrap`. |
 
-## Build
+Exercises 01 to 03 reuse the classes of the previous folders, so keep the whole repository together.
 
-If the repository contains a Makefile, build with:
+## Instructions
+
+You need a C++ compiler and `make`. Each exercise has its own folder and its own `Makefile`, and compiles with `-Wall -Wextra -Werror` in C++98.
 
 ```bash
+git clone https://github.com/Komorebi-32/cpp03.git
+cd cpp03/ex00
 make
 ```
 
-If no Makefile is present, compile individual files with:
+`make clean` removes the object files, `make fclean` also removes the program, and `make re` rebuilds everything.
 
-```bash
-g++ -Wall -Wextra -Werror -std=c++98 -o program file.cpp
+### Examples
+
+```console
+$ ./shine_on_your_crazy_DiamondTrap.exe
+--- DIAMONDTRAP CONSTRUCTION TESTS ---
+ClapTrap subject constructor called
+ScavTrap subject constructor called.
+FragTrap subject constructor called.
+DiamondTrap subject constructor called
+...
 ```
 
-## Usage
+## Resources
 
-Run compiled programs produced by the Makefile or compilation commands above. Specific usage depends on each exercise; check source files for details.
+- [ISO C++ FAQ: basics of inheritance](https://isocpp.org/wiki/faq/basics-of-inheritance)
+- [ISO C++ FAQ: multiple and virtual inheritance](https://isocpp.org/wiki/faq/multiple-inheritance)
+- [Subject of the module](en.subject.cpp03.pdf) (PDF)
 
-## Project structure
+### How AI was used
 
-- src/ or individual .cpp files — exercise implementations
-- includes/ or headers — header files (if present)
-- Makefile — (optional) build rules
+- AI was used as a teaching assistant. Apart from some rare boilerplate, the code was not generated with AI.
+- This README was drafted with Claude (Anthropic) from the source code and the subject.
